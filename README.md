@@ -16,10 +16,11 @@ Decentralized smart contract for listing, buying, and cancelling ERC-721 token s
 - **Safe ETH transfers**: All payments use OpenZeppelin's `Address.sendValue` instead of raw `.call{}`
 - **Custom errors**: Every revert condition uses typed errors with parameters for cheaper reverts and better debugging
 - **CEI pattern**: All functions strictly follow Checks-Effects-Interactions ordering
+- **No admin privileges**: The contract has no owner or admin functions, operating as a fully permissionless protocol
 
 ## Overview
 
-NFT marketplaces typically require trust in a centralized platform to custody assets and settle trades. This contract enables peer-to-peer, fixed-price NFT sales directly on-chain without intermediaries or custody transfers until the moment of purchase.
+NFT marketplaces typically require trust in a centralized platform to custody assets and settle trades. This contract enables peer-to-peer, fixed-price NFT sales directly on-chain without intermediaries, admin privileges, or custody transfers until the moment of purchase.
 
 The marketplace operates as a metadata registry rather than an escrow. Sellers list their NFTs by granting approval to the contract, which stores the listing details (token, price, seller). When a buyer sends ETH to purchase, the contract atomically transfers the NFT to the buyer, sends payment to the seller, and refunds any excess, all in a single transaction protected by transient-storage reentrancy guards.
 

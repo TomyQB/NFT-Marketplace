@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
-import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {ReentrancyGuardTransient} from "@openzeppelin/contracts/utils/ReentrancyGuardTransient.sol";
 import {IERC721} from "@openzeppelin/contracts/token/ERC721/IERC721.sol";
 import {Address} from "@openzeppelin/contracts/utils/Address.sol";
 
-contract NFTMarketplace is Ownable, ReentrancyGuardTransient {
+contract NFTMarketplace is ReentrancyGuardTransient {
     struct Listing {
         uint256 tokenId;
         uint256 price;
@@ -27,8 +26,6 @@ contract NFTMarketplace is Ownable, ReentrancyGuardTransient {
     error NFTMarketplace__NotListed(address nftAddress, uint256 tokenId);
     error NFTMarketplace__InsufficientPayment(uint256 sent, uint256 required);
     error NFTMarketplace__NotSeller(address caller, address seller);
-
-    constructor() Ownable(msg.sender) {}
 
     /// @notice Lists an NFT for sale on the marketplace
     /// @dev Caller must own the NFT and have approved this contract to transfer it
